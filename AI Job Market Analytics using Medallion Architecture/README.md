@@ -132,4 +132,3 @@ Job market data is distributed across multiple platforms, making it difficult to
 ## 🎯 Conclusion
 This project demonstrates how to build a scalable data pipeline that transforms raw job data into meaningful insights, enabling better understanding of job market trends and decision-making.
 
----
