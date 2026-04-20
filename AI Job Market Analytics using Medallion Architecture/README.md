@@ -32,13 +32,10 @@ Job market data is distributed across multiple platforms, making it difficult to
 ## 🧱 Data Model
 
 ### 🔹 Main Tables
-- `jobs`
-- `cost_of_living`
-
-### 🔹 Derived Tables
-- `skills` (Master table)
-- `job_skills` (Bridge table)
-- `job_summary` (Gold table)
+- ai_jobs
+- country_ai_trends
+- job_title_mapping
+- skills_demand
 
 ---
 
