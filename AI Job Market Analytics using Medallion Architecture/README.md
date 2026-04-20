@@ -1,121 +1,138 @@
-📊 Job Market Analytics Lakehouse Project
-🚀 Overview
+# 📊 AI Job Market Analytics using Medallion Architecture
 
-This project builds an end-to-end Data Engineering pipeline using Databricks, PySpark, and Delta Lake following the Medallion Architecture (Bronze, Silver, Gold).
+## 🚀 Overview
+This project implements an end-to-end **Data Engineering pipeline** using **Databricks, PySpark, and Delta Lake**, following the **Medallion Architecture (Bronze, Silver, Gold)**.
 
-The goal is to analyze AI & Data Science job market trends by integrating job postings with cost of living data to generate meaningful business insights.
+The objective is to analyze **AI & Data Science job market trends** by integrating job postings with cost of living data to generate actionable business insights.
 
-💼 Business Problem
+---
 
-Job data is scattered across platforms, making it difficult to:
+## 💼 Business Problem
+Job market data is distributed across multiple platforms, making it difficult to:
+- Identify **in-demand skills**
+- Compare **salary trends across countries**
+- Analyze **job demand and hiring patterns**
 
-Identify in-demand skills
-Compare salary trends across countries
-Understand job distribution and hiring patterns
+---
 
-This project creates a centralized Lakehouse system to enable better decision-making.
+## 📂 Datasets Used
 
-📂 Datasets Used
-🔹 1. AI Job Market Dataset
-50,000 records
-Contains job postings from 2020–2026
+### 🔹 AI Job Market Dataset
+- 50,000 records
+- Covers job postings from 2020–2026  
+- Key fields:
+  - `job_id`, `job_title`, `company_industry`, `country`
+  - `experience_level`, `years_experience`, `education_level`
+  - `skills_python`, `skills_sql`, `skills_ml`, `skills_deep_learning`, `skills_cloud`
+  - `salary`, `hiring_urgency`, `job_openings`
 
-Key fields:
-job_id, job_title, company_industry, country
-experience_level, years_experience
-skills (Python, SQL, ML, Deep Learning, Cloud)
-salary, hiring_urgency, job_openings
+---
 
-🧱 Data Model (Tables)
-🔹 Main Tables
-jobs
-cost_of_living
-🔹 Derived / Supporting Tables
-skills (master table)
-job_skills (bridge table)
-job_summary (Gold table)
 
-🏗️ Architecture (Medallion)
+## 🧱 Data Model
 
-🟤 Bronze Layer (Raw Data)
-Raw ingestion of CSV files
-No transformations
-Tables:
-bronze_jobs
-bronze_cost_of_living
+### 🔹 Main Tables
+- `jobs`
+- `cost_of_living`
 
-⚪ Silver Layer (Cleaned & Transformed)
-Handle nulls and duplicates
-Convert data types
-Normalize skills into separate tables
-Tables:
-silver_jobs
-silver_job_skills
+### 🔹 Derived Tables
+- `skills` (Master table)
+- `job_skills` (Bridge table)
+- `job_summary` (Gold table)
 
-🟡 Gold Layer (Analytics)
-Aggregated and business-ready data
-Tables:
-gold_job_summary
-KPI tables
+---
 
-⚙️ Technologies Used
-Databricks
-PySpark
-Delta Lake
-SQL
+## 🏗️ Architecture: Medallion Model
 
-🔄 Pipeline Steps
-Load raw datasets into Bronze layer
-Clean and transform data in Silver layer
-Normalize skills into structured tables
-Use joins to integrate datasets
-Apply Delta Lake features (MERGE, UPDATE, DELETE, Time Travel)
-Create Gold layer tables for analytics
+### 🟤 Bronze Layer (Raw Data)
+- Raw ingestion of CSV files
+- No transformations applied
+- Tables:
+  - ai_jobs
+  - skills_demand
+  - country_ai_trends
+  - job_title_mapping
 
-📈 Key Insights (Gold Layer Outputs)
-Most in-demand skills
-Average salary by job role
-Salary vs cost of living comparison
-Job distribution by country
-Experience vs salary trends
-Hiring demand analysis
-Executive KPI summary
+---
 
-🔧 Delta Lake Features Used
-MERGE (incremental loads)
-UPDATE & DELETE operations
-Schema evolution
-Time Travel
+### ⚪ Silver Layer (Cleaned & Transformed)
+- Data cleaning (null handling, duplicates removal)
+- Data type conversion
+- Skill normalization
 
-👥 Team Roles
-Ingestion Engineer
-Data loading and Bronze layer
-Transformation Engineer
-Data cleaning and Silver layer
-Analytics Engineer
-Gold layer, KPIs, and insights
+---
 
-📦 Deliverables
-Databricks notebooks
-PySpark scripts
-SQL queries
-Gold tables
-Screenshots
-Presentation (PPT)
+### 🟡 Gold Layer (Analytics)
+- Aggregated and business-ready datasets
 
-🎯 Why This Project?
-Real-world use case (job market analytics)
-Demonstrates complete data pipeline
-Uses modern data engineering tools
-Strong for interviews and portfolio
+---
 
-▶️ How to Run
-Upload datasets to Databricks
-Run Bronze layer notebook
-Run Silver transformations
-Execute Gold layer queries
-View results in tables / dashboards
+## ⚙️ Technologies Used
+- Databricks  
+- PySpark    
+- SQL  
 
-📌 Conclusion
+---
 
-This project demonstrates how to build a scalable Lakehouse pipeline that transforms raw job data into actionable insights, enabling better understanding of the job market.
+## 🔄 Pipeline Workflow
+
+1. Ingest raw datasets into Bronze layer  
+2. Clean and transform data in Silver layer  
+3. Normalize skill columns into structured tables  
+4. Join datasets using common keys (job_title, job_id)  
+5. Apply Delta Lake operations:
+   - MERGE 
+   - UPDATE and DELETE
+6. Build Gold layer tables for analytics  
+
+---
+
+## 📈 Key Insights
+
+- Most in-demand skills  
+- Average salary by job role  
+- Salary vs cost of living comparison  
+- Job distribution by country  
+- Experience vs salary trends  
+- Hiring demand analysis  
+- Executive KPI summary  
+
+---
+
+## 👥 Team Roles
+
+- **Ingestion Engineer**
+  - Data loading and Bronze layer creation  
+
+- **Transformation Engineer**
+  - Data cleaning and Silver layer processing  
+
+- **Analytics Engineer**
+  - Gold layer creation and insights generation  
+
+---
+
+## 📦 Deliverables
+- Databricks notebooks  
+- PySpark scripts  
+- SQL queries  
+- Gold tables  
+- Screenshots  
+- Presentation (PPT)  
+
+---
+
+## ▶️ How to Run
+
+1. Upload datasets to Databricks  
+2. Execute Bronze layer notebook  
+3. Run Silver transformation scripts  
+4. Execute Gold layer queries  
+5. Analyze outputs in tables or dashboards  
+
+---
+
+## 🎯 Conclusion
+This project demonstrates how to build a scalable data pipeline that transforms raw job data into meaningful insights, enabling better understanding of job market trends and decision-making.
+
+---
